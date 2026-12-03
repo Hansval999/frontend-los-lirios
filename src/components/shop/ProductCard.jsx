@@ -2,7 +2,7 @@ import { useCart } from '../../context/CartContext';
 import { ShoppingCart } from 'lucide-react';
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const { addItem } = useCart();
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
@@ -17,7 +17,7 @@ export default function ProductCard({ product }) {
         <div className="flex justify-between items-center mt-2">
           <span className="text-[#2d6a4f] font-bold">S/. {parseFloat(product.precio || 0).toFixed(2)}</span>
           <button
-            onClick={() => addToCart({...product, precio: parseFloat(product.precio)})}
+            onClick={() => addItem({ ...product, precio: parseFloat(product.precio) })}
             className="bg-[#2d6a4f] text-white p-2 rounded-full hover:bg-[#1b4332] transition-colors"
           >
             <ShoppingCart size={18} />
