@@ -53,8 +53,15 @@ export default function AdminSidebar() {
         }`}
       >
         <div className="px-6 py-5 border-b border-primary-700">
-          <p className="font-display text-xl font-bold">🌸 Los Lirios</p>
-          <p className="text-xs text-primary-200 mt-0.5">Panel de administración</p>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/images/logo.png"
+              alt="Florería Los Lirios"
+              className="h-10 w-10 rounded-full object-cover"
+            />
+            <span className="font-display font-bold text-xl text-white">Los Lirios</span>
+          </div>
+          <p className="text-xs text-primary-200 mt-1">Panel de administración</p>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">

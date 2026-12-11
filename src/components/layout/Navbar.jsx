@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-import { ShoppingCart, Flower2 } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 
 export default function Navbar() {
   const { totalItems: cartCount } = useCart();
@@ -8,7 +8,12 @@ export default function Navbar() {
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
       <Link to="/" className="flex items-center gap-2 text-2xl font-serif font-bold text-[#2d6a4f]">
-        <Flower2 size={28} /> Los Lirios
+        <img
+          src="/images/logo.png"
+          alt="Florería Los Lirios"
+          className="h-9 w-9 rounded-full object-cover"
+        />
+        Los Lirios
       </Link>
       <div className="flex items-center gap-6 text-sm font-medium text-gray-700">
         <Link to="/catalogo" className="hover:text-[#2d6a4f]">Catálogo</Link>
