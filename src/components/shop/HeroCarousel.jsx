@@ -61,14 +61,14 @@ export default function HeroCarousel() {
           >
             Ver catálogo 🌸
           </Link>
-                <a
-                    href={`https://wa.me/${import.meta.env.VITE_WHATSAPP}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-semibold text-white bg-white/15 backdrop-blur-md border border-white/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_8px_24px_rgba(0,0,0,0.25)] hover:bg-white/30 hover:border-white/75 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-base"
-                >
-                    💬 WhatsApp
-                </a>
+          <a
+            href={`https://wa.me/${import.meta.env.VITE_WHATSAPP}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-br from-white/15 via-white/5 to-transparent backdrop-blur-sm border border-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,0.85),inset_0_-1px_1px_rgba(255,255,255,0.25),0_8px_24px_rgba(0,0,0,0.3)] hover:from-white/25 hover:border-white hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-base"
+          >
+            💬 WhatsApp
+          </a>
         </div>
       </div>
 
