@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { productService, categoryService } from '@services/api'
 import ProductCard from '@components/shop/ProductCard'
 import { ProductCardSkeleton } from '@components/ui/Skeleton'
+import HeroCarousel from '@components/shop/HeroCarousel'
 
 export default function Home() {
   const [featured,    setFeatured]    = useState([])
@@ -25,38 +26,7 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ── */}
-      <section className="bg-brand-gradient text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 text-9xl">🌸</div>
-          <div className="absolute bottom-10 right-10 text-9xl">💐</div>
-          <div className="absolute top-1/2 left-1/3 text-7xl">🌹</div>
-        </div>
-        <div className="container-main py-20 md:py-28 relative z-10 text-center">
-          <p className="text-secondary-300 font-medium text-sm uppercase tracking-widest mb-3">
-            Florería Los Lirios — Chorrillos, Lima
-          </p>
-          <h1 className="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">
-            Flores que hablan
-            <span className="block text-secondary-300">por ti</span>
-          </h1>
-          <p className="text-primary-100 text-lg md:text-xl max-w-xl mx-auto mb-8">
-            Ramos, arreglos y plantas frescas con delivery en Chorrillos y delivery express en Lima.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/catalogo" className="btn-primary bg-white text-primary-700 hover:bg-primary-50 focus:ring-white text-base px-8 py-3.5">
-              Ver catálogo 🌸
-            </Link>
-            <a
-              href={`https://wa.me/${whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary border-white text-white hover:bg-white/10 focus:ring-white text-base px-8 py-3.5"
-            >
-              💬 WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       {/* ── Categorías ── */}
       <section className="section-padding bg-white">
