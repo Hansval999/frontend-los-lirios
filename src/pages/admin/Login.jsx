@@ -38,7 +38,11 @@ export default function AdminLogin() {
       <div className="bg-white rounded-2xl shadow-modal w-full max-w-sm p-8 animate-fade-in">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🌸</div>
+          <img
+            src="/images/logo.png"
+            alt="Florería Los Lirios"
+            className="h-16 w-16 rounded-full object-cover mx-auto mb-3 shadow-sm"
+          />
           <h1 className="font-display font-bold text-2xl text-primary-700">Florería Los Lirios</h1>
           <p className="text-brand-muted text-sm mt-1">Panel de administración</p>
         </div>
