@@ -11,7 +11,11 @@ export default function Footer() {
           {/* Marca */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-2xl">🌸</span>
+              <img
+                src="/images/logo.png"
+                alt="Florería Los Lirios"
+                className="h-9 w-9 rounded-full object-cover"
+              />
               <div>
                 <p className="font-display font-bold text-lg leading-none">Los Lirios</p>
                 <p className="text-primary-200 text-xs">Florería</p>
