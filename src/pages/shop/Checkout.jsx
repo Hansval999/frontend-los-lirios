@@ -22,6 +22,24 @@ const EMPTY = {
   card_nombre: '', card_numero: '', card_mes: '', card_anio: '', card_cvv: '',
 }
 
+function F({ label, name, type = 'text', placeholder = '', required = false, children, half = false, value, error, onChange }) {
+  return (
+    <div className={half ? '' : 'col-span-2 sm:col-span-1'}>
+      <label className="label-field">{label}{required && ' *'}</label>
+      {children ?? (
+        <input
+          type={type}
+          value={value}
+          onChange={e => onChange(name, e.target.value)}
+          placeholder={placeholder}
+          className={`input-field ${error ? 'input-error' : ''}`}
+        />
+      )}
+      {error && <p className="error-message">{error}</p>}
+    </div>
+  )
+}
+
 export default function Checkout() {
   const { items, subtotal, getDelivery, getTotal, isEmpty, clearCart } = useCart()
   const navigate = useNavigate()
@@ -139,22 +157,6 @@ export default function Checkout() {
     navigate('/confirmacion', { state: { codigo: orderCode, metodo: 'yape', nombre: form.nombre } })
   }
 
-  const F = ({ label, name, type = 'text', placeholder = '', required = false, children, half = false }) => (
-    <div className={half ? '' : 'col-span-2 sm:col-span-1'}>
-      <label className="label-field">{label}{required && ' *'}</label>
-      {children ?? (
-        <input
-          type={type}
-          value={form[name]}
-          onChange={e => set(name, e.target.value)}
-          placeholder={placeholder}
-          className={`input-field ${errors[name] ? 'input-error' : ''}`}
-        />
-      )}
-      {errors[name] && <p className="error-message">{errors[name]}</p>}
-    </div>
-  )
-
   return (
     <div className="container-main py-10">
       <h1 className="font-display text-3xl font-bold text-primary-700 mb-8">Checkout</h1>
@@ -168,8 +170,24 @@ export default function Checkout() {
             <div className="card p-6">
               <h2 className="font-semibold text-lg mb-4">Datos de contacto</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <F label="Nombre" name="nombre" placeholder="María" required />
-                <F label="Apellido" name="apellido" placeholder="García" required />
+                <F
+                  label="Nombre"
+                  name="nombre"
+                  placeholder="María"
+                  required
+                  value={form.nombre}
+                  error={errors.nombre}
+                  onChange={set}
+                />
+                <F
+                  label="Apellido"
+                  name="apellido"
+                  placeholder="García"
+                  required
+                  value={form.apellido}
+                  error={errors.apellido}
+                  onChange={set}
+                />
                 <div>
                   <label className="label-field">Teléfono (celular) *</label>
                   <input
